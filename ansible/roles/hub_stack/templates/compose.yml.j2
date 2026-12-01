@@ -24,6 +24,7 @@ services:
       - -storageDataPath=/storage
       - -retentionPeriod={{ hub_retention }}
       - -selfScrapeInterval=0
+      - -vmalert.proxyURL=http://vmalert:8880
     volumes: ["{{ (hub_data_dir ~ '/victoriametrics') if hub_data_dir else 'vm-data' }}:/storage"]
 
   vmagent:   # scrapes the hub itself (site=hub)

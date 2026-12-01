@@ -7,4 +7,14 @@ datasources:
     access: proxy
     url: http://victoriametrics:8428
     isDefault: true
-    jsonData: {timeInterval: "{{ scrape_interval }}"}
+    jsonData: {timeInterval: "{{ scrape_interval }}", manageAlerts: true}
+{% if stack_tsdb %}
+  # Alertmanager of this stack: Grafana > Alerting shows its alerts and manages silences.
+  # Evaluation stays in vmalert (rules from common/rules); Grafana only views and silences.
+  - name: Alertmanager
+    uid: alertmanager
+    type: alertmanager
+    access: proxy
+    url: http://alertmanager:9093
+    jsonData: {implementation: prometheus, handleGrafanaManagedAlerts: false}
+{% endif %}

@@ -52,6 +52,7 @@ services:
       - -storageDataPath=/storage
       - -retentionPeriod={{ vm_retention }}
       - -selfScrapeInterval=0
+      - -vmalert.proxyURL=http://vmalert:8880
     volumes:
       - vm-data:/storage
     ports:
